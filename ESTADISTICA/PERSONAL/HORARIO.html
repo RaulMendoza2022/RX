@@ -1,0 +1,26 @@
+<html> 
+<body> 
+  
+<?php 
+// DB credentials.
+define('DB_HOST','localhost');
+define('DB_USER','root');
+define('DB_PASS','raul1542');
+define('DB_NAME','HOSPITAL');
+# conectare la base de datos
+$con=mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+$result = mysql_query($con,"SELECT * FROM HORARIO"); 
+if ($row = mysql_fetch_array($result)){ 
+   echo "<table border = '1'> \n"; 
+   echo "<tr><td>Nombre</td><td>E-Mail</td></tr> \n"; 
+   do { 
+      echo "<tr><td>".$row["ID_HORARIO"]."</td><td>".$row["DESCRIPCION"]."</td></tr> \n"; 
+   } while ($row = mysql_fetch_array($result)); 
+   echo "</table> \n"; 
+} else { 
+echo "¡ No se ha encontrado ningún registro !"; 
+} 
+?> 
+  
+</body> 
+</html>

@@ -1,0 +1,59 @@
+schema: spec-driven
+
+context: |
+  Project: Hospital RX frontend for "Hospital Nuestra Señora del Rosario".
+
+  Tech stack:
+  - Vite + React using JavaScript and JSX.
+  - No TypeScript, no React Router, no UI component framework.
+  - Styling is plain CSS split across src/styles/globals.css, layout.css, forms.css, and tables.css.
+  - Data is currently mocked in src/data/*.js and held in local component state.
+
+  App architecture:
+  - Entry point: src/main.jsx imports App.jsx and global CSS files.
+  - App.jsx delegates to src/routes/AppRouter.jsx.
+  - Routing is manual with window.history.pushState and popstate handling.
+  - ProtectedRoute checks authentication from src/services/authService.js.
+  - AppLayout composes Sidebar, Navbar, and the current page.
+  - Login is simulated with localStorage key rx_auth_session.
+
+  Current modules:
+  - Dashboard: summary cards built from mock data counts.
+  - Usuarios: simulated ABM for users.
+  - Prestaciones Rayos X: simulated ABM inspired by VENTAS and DETALLE.
+  - Médicos: simulated ABM inspired by MEDICOS.
+  - Radiólogos: simulated ABM inspired by RADIOLOGOS.
+  - Prácticas: simulated ABM inspired by PRACTICAS.
+  - Historia Clínica / Pacientes: simulated ABM inspired by HCBasica.
+
+  UI conventions:
+  - Pages use <section className="page">.
+  - Page headers use src/components/common/PageHeader.jsx.
+  - Search inputs use SearchBox; pagination uses Pagination.
+  - CRUD pages generally keep local state for records, editing item, search, and page.
+  - Page size is currently 5 records in CRUD pages.
+  - Forms use controlled fields and call onSave(updatedRecord, false) while editing, then onSave(record, true) on submit.
+  - Create/edit forms are rendered inline above the search box.
+  - Tables render actions for Editar and Eliminar; deletes use window.confirm.
+  - Icons are local inline SVG paths in src/components/common/Icon.jsx.
+
+  Design conventions:
+  - Admin UI with sidebar navigation, top navbar, tables, forms, and summary cards.
+  - Border radius is generally 8px.
+  - Primary color family is teal with supporting blue, violet, amber, rose, and indigo accents.
+  - Layout should remain responsive for narrow screens; tables may horizontally scroll.
+
+  Domain notes:
+  - The app models a radiology workflow with patients, doctors, radiologists, practices, and X-ray service records.
+  - Spanish labels are used throughout the UI.
+  - Current persistence and authentication are demo-only and should not be treated as production security.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

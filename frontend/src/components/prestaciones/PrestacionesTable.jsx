@@ -25,16 +25,22 @@ export default function PrestacionesTable({ prestaciones, onEdit, onDelete }) {
               <td>{prestacion.medico}</td>
               <td>{prestacion.radiologo}</td>
               <td>{prestacion.tipo}</td>
-              <td>{prestacion.estado}</td>
+              <td>
+                <span className="status">
+                  {prestacion.estado}
+                </span>
+              </td>
               <td className="table-actions">
                 <button type="button" className="btn btn-sm table-button-edit" onClick={() => onEdit(prestacion)}>
+                  <i className="bi bi-pencil-square" aria-hidden="true" />
                   Editar
                 </button>
                 <button
                   type="button"
                   className="button-danger btn btn-sm"
-                  onClick={() => onDelete(prestacion.id)}
+                  onClick={() => onDelete(prestacion)}
                 >
+                  <i className="bi bi-trash3" aria-hidden="true" />
                   Eliminar
                 </button>
               </td>

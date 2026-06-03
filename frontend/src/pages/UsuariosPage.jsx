@@ -14,7 +14,7 @@ function matchesSearch(record, search) {
 
 export default function UsuariosPage() {
   const [usuarios, setUsuarios] = useState(mockUsuarios);
-  const [editing, setEditing] = useState(null);
+  const [modalState, setModalState] = useState({ type: null, usuario: null });
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
 
@@ -24,26 +24,23 @@ export default function UsuariosPage() {
   );
   const visibleUsuarios = filteredUsuarios.slice((page - 1) * pageSize, page * pageSize);
 
-  const handleSave = (usuario, shouldPersist) => {
-    setEditing(usuario);
+  const closeModal = () => {
+    setModalState({ type: null, usuario: null });
+  };
 
-    if (!shouldPersist) {
-      return;
-    }
-
+  const handleSave = (usuario) => {
     if (usuario.id) {
       setUsuarios((current) => current.map((item) => (item.id === usuario.id ? usuario : item)));
     } else {
       setUsuarios((current) => [...current, { ...usuario, id: Date.now() }]);
     }
 
-    setEditing(null);
+    closeModal();
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm('¿Eliminar este usuario?')) {
-      setUsuarios((current) => current.filter((usuario) => usuario.id !== id));
-    }
+  const confirmDelete = () => {
+    setUsuarios((current) => current.filter((usuario) => usuario.id !== modalState.usuario?.id));
+    closeModal();
   };
 
   return (
@@ -52,12 +49,54 @@ export default function UsuariosPage() {
         title="Gestión de usuarios"
         description="ABM simulado inspirado en la tabla usuario del sistema actual."
         actionLabel="Nuevo usuario"
-        onAction={() => setEditing({})}
+        onAction={() => setModalState({ type: 'create', usuario: {} })}
       />
-      {editing ? <UsuarioForm selected={editing} onSave={handleSave} onCancel={() => setEditing(null)} /> : null}
       <SearchBox value={search} onChange={(value) => { setSearch(value); setPage(1); }} placeholder="Buscar usuario, nombre o rol" />
-      <UsuariosTable usuarios={visibleUsuarios} onEdit={setEditing} onDelete={handleDelete} />
+      <UsuariosTable
+        usuarios={visibleUsuarios}
+        onEdit={(usuario) => setModalState({ type: 'edit', usuario })}
+        onDelete={(usuario) => setModalState({ type: 'delete', usuario })}
+      />
       <Pagination currentPage={page} totalRecords={filteredUsuarios.length} pageSize={pageSize} onPageChange={setPage} />
+
+      {modalState.type === 'create' || modalState.type === 'edit' ? (
+        <UsuarioForm
+          mode={modalState.type}
+          selected={modalState.usuario}
+          onSave={handleSave}
+          onCancel={closeModal}
+        />
+      ) : null}
+
+      {modalState.type === 'delete' ? (
+        <div className="modal practice-modal show d-block" tabIndex="-1" role="dialog" aria-modal="true">
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content practice-modal__content">
+              <div className="modal-header practice-modal__header">
+                <h3 className="modal-title">
+                  <i className="bi bi-exclamation-triangle" aria-hidden="true" />
+                  Confirmar eliminación
+                </h3>
+                <button type="button" className="btn-close btn-close-white" aria-label="Cerrar" onClick={closeModal} />
+              </div>
+              <div className="modal-body practice-modal__body">
+                <p>¿Eliminar el usuario seleccionado?</p>
+                <strong>{modalState.usuario?.usuario}</strong>
+              </div>
+              <div className="modal-footer practice-modal__footer">
+                <button type="button" className="button-secondary btn btn-sm" onClick={closeModal}>
+                  Cancelar
+                </button>
+                <button type="button" className="button-danger btn btn-sm" onClick={confirmDelete}>
+                  <i className="bi bi-trash3" aria-hidden="true" />
+                  Eliminar
+                </button>
+              </div>
+            </div>
+          </div>
+          <div className="modal-backdrop practice-modal__backdrop show" onClick={closeModal} />
+        </div>
+      ) : null}
     </section>
   );
 }

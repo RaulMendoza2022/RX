@@ -24,9 +24,11 @@ export default function MedicosTable({ medicos, onEdit, onDelete }) {
               <td>{medico.especialidad}</td>
               <td className="table-actions">
                 <button type="button" className="btn btn-sm table-button-edit" onClick={() => onEdit(medico)}>
+                  <i className="bi bi-pencil-square" aria-hidden="true" />
                   Editar
                 </button>
-                <button type="button" className="button-danger btn btn-sm" onClick={() => onDelete(medico.id)}>
+                <button type="button" className="button-danger btn btn-sm" onClick={() => onDelete(medico)}>
+                  <i className="bi bi-trash3" aria-hidden="true" />
                   Eliminar
                 </button>
               </td>

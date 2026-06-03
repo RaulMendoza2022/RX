@@ -18,9 +18,11 @@ export default function RadiologosTable({ radiologos, onEdit, onDelete }) {
               <td>{radiologo.nombre}</td>
               <td className="table-actions">
                 <button type="button" className="btn btn-sm table-button-edit" onClick={() => onEdit(radiologo)}>
+                  <i className="bi bi-pencil-square" aria-hidden="true" />
                   Editar
                 </button>
-                <button type="button" className="button-danger btn btn-sm" onClick={() => onDelete(radiologo.id)}>
+                <button type="button" className="button-danger btn btn-sm" onClick={() => onDelete(radiologo)}>
+                  <i className="bi bi-trash3" aria-hidden="true" />
                   Eliminar
                 </button>
               </td>

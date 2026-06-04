@@ -4,11 +4,12 @@
   border-radius: 8px;
   background: #101827;
   box-shadow: var(--shadow-sm);
+ 
 }
 
 .data-table {
-  width: 100%;
-  min-width: 820px;
+  /*width: 100%;*/
+ /* min-width: 820px;*/
   border-collapse: separate;
   border-spacing: 0;
   --bs-table-bg: #111827;
@@ -22,7 +23,7 @@
 .data-table th,
 .data-table td {
   border-bottom: 1px solid var(--color-border);
-  padding: 2px 2px;
+  padding: 10px 10px;
   text-align: left;
   vertical-align: middle;
 }

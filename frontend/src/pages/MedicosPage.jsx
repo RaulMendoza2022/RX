@@ -44,7 +44,7 @@ export default function MedicosPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Médicos"
         description="ABM simulado inspirado en la tabla MEDICOS."

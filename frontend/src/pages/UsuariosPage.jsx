@@ -44,7 +44,7 @@ export default function UsuariosPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Gestión de usuarios"
         description="ABM simulado inspirado en la tabla usuario del sistema actual."

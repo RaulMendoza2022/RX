@@ -44,7 +44,7 @@ export default function PrestacionesRayosXPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Prestaciones Rayos X"
         description="ABM simulado inspirado en VENTAS y DETALLE del sistema RX."

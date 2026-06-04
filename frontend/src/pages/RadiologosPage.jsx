@@ -44,7 +44,7 @@ export default function RadiologosPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Radiólogos"
         description="ABM simulado inspirado en la tabla RADIOLOGOS."

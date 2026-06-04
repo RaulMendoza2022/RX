@@ -47,7 +47,7 @@ export default function PracticasPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Prácticas"
         description="ABM simulado inspirado en la tabla PRACTICAS: ID y DESCRIPCION."

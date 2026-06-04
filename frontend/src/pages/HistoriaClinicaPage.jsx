@@ -44,7 +44,7 @@ export default function HistoriaClinicaPage() {
   };
 
   return (
-    <section className="page">
+    <section >
       <PageHeader
         title="Historia Clínica / Pacientes"
         description="ABM simulado inspirado en la tabla HCBasica."
